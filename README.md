@@ -1,4 +1,5 @@
-# Yocto & Embedded Linux — Introduction Course
+# Yocto & Embedded Linux 
+
 
 Welcome! 👋
 
