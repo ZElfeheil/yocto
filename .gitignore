@@ -1,0 +1,4 @@
+# ignore following files
+hello-shared/notes.md
+*.ext4
+Image
