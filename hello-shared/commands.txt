@@ -1,0 +1,37 @@
+# From the repository root on x86-64 Ubuntu, run:
+#   cd hello-shared
+#   bash commands.txt
+
+set -eo pipefail
+export LC_ALL=C
+
+sudo apt-get update
+sudo apt-get install -y --no-install-recommends \
+    binutils-aarch64-linux-gnu file gcc-aarch64-linux-gnu libc6-dev-arm64-cross make
+
+export CROSS_COMPILE=aarch64-linux-gnu-
+
+set +e
+{
+    printf 'CROSS_COMPILE=%s\n' "$CROSS_COMPILE"
+    "${CROSS_COMPILE}gcc" --version &&
+    make clean &&
+    make
+} 2>&1 | tee build.log
+build_status=${PIPESTATUS[0]}
+set -e
+printf 'Build exit status: %d\n' "$build_status" | tee -a build.log
+test "$build_status" -eq 0
+
+file hello libmessage.so | tee file.txt
+
+{
+    printf '\n%s\n' "\$ ${CROSS_COMPILE}readelf -dW hello"
+    "${CROSS_COMPILE}readelf" -dW hello
+    printf '\n%s\n' "\$ ${CROSS_COMPILE}readelf -dW libmessage.so"
+    "${CROSS_COMPILE}readelf" -dW libmessage.so
+    printf '\n%s\n' "\$ ${CROSS_COMPILE}readelf --dyn-syms -W hello"
+    "${CROSS_COMPILE}readelf" --dyn-syms -W hello
+    printf '\n%s\n' "\$ ${CROSS_COMPILE}readelf --dyn-syms -W libmessage.so"
+    "${CROSS_COMPILE}readelf" --dyn-syms -W libmessage.so
+} | tee readelf.txt
