@@ -1,0 +1,16 @@
+POKY_BBLAYERS_CONF_VERSION = "2"
+BBPATH = "${TOPDIR}"
+BBFILES ?= ""
+
+BBLAYERS = " \
+    ##OEROOT##/meta \
+    ##OEROOT##/meta-poky \
+    ##OEROOT##/meta-yocto-bsp \
+    ${TOPDIR}/../meta-qnx/meta-qvm \
+    ${TOPDIR}/../meta-openembedded/meta-oe \
+    ${TOPDIR}/../meta-openembedded/meta-python \
+    ${TOPDIR}/../meta-openembedded/meta-networking \
+    ${TOPDIR}/../meta-openembedded/meta-filesystems \
+    ${TOPDIR}/../meta-virtualization \
+    ${QNX_DOCKER_PROJECT_DIR}/meta-docker-guest \
+"

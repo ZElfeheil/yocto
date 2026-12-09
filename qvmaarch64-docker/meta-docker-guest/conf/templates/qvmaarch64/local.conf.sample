@@ -1,0 +1,31 @@
+MACHINE = "qvmaarch64"
+DISTRO = "poky"
+PACKAGE_CLASSES = "package_rpm"
+require conf/distro/include/docker-guest.inc
+
+MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS:append:qvmaarch64 = " kernel-modules"
+EXTRA_IMAGE_FEATURES = "debug-tweaks"
+USER_CLASSES = "buildstats"
+PACKAGECONFIG:append:pn-qemu-system-native = " sdl"
+
+DL_DIR = "${QNX_DOCKER_CACHE_DIR}/downloads"
+SSTATE_DIR = "${QNX_DOCKER_CACHE_DIR}/sstate-cache"
+BB_NUMBER_THREADS = "3"
+PARALLEL_MAKE = "-j 2"
+INHERIT += "rm_work"
+
+# QNX's graphical reference image uses Qt. This guest only uses its machine layer.
+BBMASK += "/meta-qnx/meta-qvm/recipes-qt/qt5/(qtbase|qtmultimedia)_git[.]bbappend$"
+
+PATCHRESOLVE = "noop"
+BB_DISKMON_DIRS = " \
+    STOPTASKS,${TMPDIR},1G,100K \
+    STOPTASKS,${DL_DIR},1G,100K \
+    STOPTASKS,${SSTATE_DIR},1G,100K \
+    STOPTASKS,/tmp,100M,100K \
+    HALT,${TMPDIR},100M,1K \
+    HALT,${DL_DIR},100M,1K \
+    HALT,${SSTATE_DIR},100M,1K \
+    HALT,/tmp,10M,1K \
+"
+CONF_VERSION = "2"
