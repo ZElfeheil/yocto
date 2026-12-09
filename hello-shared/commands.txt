@@ -5,8 +5,12 @@
 set -eo pipefail
 export LC_ALL=C
 
-sudo apt-get update
-sudo apt-get install -y --no-install-recommends \
+apt=(apt-get)
+if [[ $EUID -ne 0 ]]; then
+    apt=(sudo -n apt-get)
+fi
+"${apt[@]}" update
+"${apt[@]}" install -y --no-install-recommends \
     binutils-aarch64-linux-gnu file gcc-aarch64-linux-gnu libc6-dev-arm64-cross make
 
 export CROSS_COMPILE=aarch64-linux-gnu-
