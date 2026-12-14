@@ -1,0 +1,24 @@
+spawn qemu-system-aarch64 -machine virt -cpu cortex-a57 -accel tcg -nic none -nographic -bios u-boot/build-qemu/u-boot.bin
+
+
+U-Boot 2024.10 (Dec 14 2026 - 18:23:58 +0000)
+
+DRAM:  128 MiB
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 64 MiB
+Loading Environment from Flash... *** Warning - bad CRC, using default environment
+
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+No USB controllers found
+Net:   No ethernet found.
+[?25h
+starting USB...
+No USB controllers found
+Hit any key to stop autoboot:  2  0
+=> version
+U-Boot 2024.10 (Dec 14 2026 - 18:23:58 +0000)
+
+=> QEMU: Terminated
+
