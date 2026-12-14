@@ -113,6 +113,7 @@ jobs:
           expect <<'EXPECT'
           set timeout 45
           log_file qemu-serial.log
+          # -nic none disables the default NIC and avoids loading efi-virtio.rom.
           spawn qemu-system-aarch64 -machine virt -cpu cortex-a57 -accel tcg \
               -nic none -nographic -bios u-boot/build-qemu/u-boot.bin
 
