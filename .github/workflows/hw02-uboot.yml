@@ -114,7 +114,7 @@ jobs:
           set timeout 45
           log_file qemu-serial.log
           spawn qemu-system-aarch64 -machine virt -cpu cortex-a57 -accel tcg \
-              -nographic -bios u-boot/build-qemu/u-boot.bin
+              -nic none -nographic -bios u-boot/build-qemu/u-boot.bin
 
           expect_after {
               timeout {error "Timed out waiting for the QEMU console"}
